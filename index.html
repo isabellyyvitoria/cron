@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cron em Português — o que essa expressão quer dizer?</title>
+  <meta name="description" content="Traduza expressões cron para português, veja os próximos horários de execução e monte a sua expressão campo a campo.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="pagina">
+    <header class="topo">
+      <div>
+        <p class="rotulo">Ferramenta de infraestrutura</p>
+        <h1>Cron em Português</h1>
+        <p class="abertura">Cole uma expressão cron e veja, em português claro, quando a tarefa vai executar — com os próximos horários calculados na hora.</p>
+      </div>
+      <button type="button" id="botao-tema" class="botao-claro">Tema escuro</button>
+    </header>
+
+    <fieldset class="secao">
+      <legend>Expressão cron</legend>
+      <label for="expressao">Minuto · hora · dia do mês · mês · dia da semana</label>
+      <div class="linha-expressao">
+        <input id="expressao" class="mono" type="text" value="30 3 * * 1-5"
+               autocomplete="off" spellcheck="false" aria-describedby="ajuda-expressao">
+        <button type="button" id="botao-copiar-expressao">Copiar</button>
+      </div>
+      <p id="ajuda-expressao" class="ajuda">Aceita <span class="mono">*</span>, listas (<span class="mono">1,15</span>), intervalos (<span class="mono">1-5</span>), passos (<span class="mono">*/10</span>), nomes (<span class="mono">MON</span>, <span class="mono">JAN</span>) e atalhos como <span class="mono">@daily</span> e <span class="mono">@reboot</span>.</p>
+      <div id="exemplos" class="exemplos" aria-label="Exemplos prontos"></div>
+      <p id="erro" class="erro" role="alert" hidden></p>
+    </fieldset>
+
+    <div id="resultado">
+      <fieldset class="secao">
+        <legend>O que isso quer dizer</legend>
+        <p id="frase" class="frase"></p>
+        <ul id="avisos" class="avisos" hidden></ul>
+        <table id="tabela-campos" class="campos">
+          <thead>
+            <tr><th>Campo</th><th>Valor</th><th>Significado</th></tr>
+          </thead>
+          <tbody id="campos"></tbody>
+        </table>
+      </fieldset>
+
+      <fieldset class="secao">
+        <legend>Próximas execuções</legend>
+        <div class="linha-base">
+          <label for="base">A partir de</label>
+          <input id="base" type="datetime-local">
+          <button type="button" id="botao-agora" class="botao-claro">Agora</button>
+        </div>
+        <p class="ajuda">Horários no fuso deste aparelho. No servidor, o cron usa o fuso configurado nele — confira antes de agendar.</p>
+        <h2 id="titulo-proximas" class="subtitulo">Próximos 10 horários</h2>
+        <ol id="proximas" class="proximas mono"></ol>
+        <p id="sem-proximas" class="erro" hidden>Nenhuma execução encontrada nos próximos 5 anos. Confira os campos: pode ser uma data que não existe, como 31 de fevereiro.</p>
+      </fieldset>
+
+      <fieldset class="secao">
+        <legend>Linha pronta para o crontab</legend>
+        <label for="comando">Comando que vai executar</label>
+        <input id="comando" class="mono" type="text" placeholder="/home/usuario/backup.sh"
+               autocomplete="off" spellcheck="false">
+        <div class="linha-expressao">
+          <code id="linha-crontab" class="mono linha-pronta"></code>
+          <button type="button" id="botao-copiar-linha">Copiar</button>
+        </div>
+        <p class="ajuda">Cole essa linha no <span class="mono">crontab -e</span> do servidor. Use o caminho completo do comando, porque o cron não carrega o ambiente do seu terminal.</p>
+      </fieldset>
+    </div>
+
+    <fieldset class="secao">
+      <legend>Montar a expressão campo a campo</legend>
+      <p class="ajuda">Preencha só o que quiser restringir. Campo vazio ou <span class="mono">*</span> significa “qualquer valor”.</p>
+      <div class="montador">
+        <label>Minuto (0–59)<input id="m-minuto" class="mono" type="text" placeholder="30" autocomplete="off"></label>
+        <label>Hora (0–23)<input id="m-hora" class="mono" type="text" placeholder="3" autocomplete="off"></label>
+        <label>Dia do mês (1–31)<input id="m-dia-mes" class="mono" type="text" placeholder="*" autocomplete="off"></label>
+        <label>Mês (1–12)<input id="m-mes" class="mono" type="text" placeholder="*" autocomplete="off"></label>
+        <label>Dia da semana (0–6)<input id="m-dia-semana" class="mono" type="text" placeholder="1-5" autocomplete="off"></label>
+      </div>
+      <p class="ajuda">Dia da semana: 0 é domingo, 1 é segunda-feira e 6 é sábado. Também aceita <span class="mono">SUN</span> a <span class="mono">SAT</span>.</p>
+      <button type="button" id="botao-montar">Montar e traduzir</button>
+    </fieldset>
+
+    <fieldset class="secao">
+      <legend>Antes de agendar no servidor</legend>
+      <ul class="notas">
+        <li><strong>Fuso horário:</strong> o cron do servidor segue o fuso dele, que pode ser UTC. Uma tarefa “às 3h” pode rodar às 3h UTC, não às 3h de Brasília.</li>
+        <li><strong>Dia do mês × dia da semana:</strong> com os dois preenchidos, vale o “ou” — a tarefa roda quando um dos dois bater.</li>
+        <li><strong>Ambiente enxuto:</strong> o cron não carrega variáveis nem atalhos do seu terminal. Use caminhos completos e teste o comando antes.</li>
+        <li><strong>Registro:</strong> redirecione a saída para um arquivo de log (<span class="mono">&gt;&gt; /var/log/tarefa.log 2&gt;&amp;1</span>) para conseguir investigar se algo falhar.</li>
+      </ul>
+    </fieldset>
+
+    <p class="rodape">
+      <strong>Isabelly Santos</strong> · Técnica em Redes de Computadores e fundadora do TIABC Vagas<br>
+      <a href="https://www.linkedin.com/in/isabellysvantos" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/isabellyyvitoria" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

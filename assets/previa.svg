@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+  <rect width="1200" height="320" fill="#ffffff"/>
+  <rect width="1200" height="10" fill="#1f5c3d"/>
+  <text x="70" y="130" font-family="Segoe UI, Arial, sans-serif" font-size="64" font-weight="650" fill="#22271f">Cron em Português</text>
+  <text x="70" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="30" fill="#5c6357">O que essa expressão quer dizer, e quando ela executa?</text>
+  <text x="70" y="265" font-family="Consolas, monospace" font-size="34" fill="#1f5c3d">30 3 * * 1-5</text>
+  <text x="430" y="265" font-family="Segoe UI, Arial, sans-serif" font-size="28" fill="#22271f">→ às 03:30, de segunda a sexta</text>
+</svg>
