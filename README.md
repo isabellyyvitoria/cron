@@ -1,92 +1,86 @@
-<div align="center">
+# Cron em Português
 
 ![Cron em Português](assets/previa.svg)
 
-# Cron em Português
-
-**`30 3 * * 1-5` — você sabe dizer, sem pensar duas vezes, quando essa tarefa executa?**
-
-</div>
-
-Quem trabalha com servidor Linux convive com o cron: backup de madrugada, limpeza de logs, relatório de segunda-feira. A expressão é curta, mas um campo trocado faz a tarefa rodar no horário errado — ou nunca rodar — e o problema só aparece dias depois.
-
-O **Cron em Português** traduz a expressão para uma frase clara, mostra o significado de cada campo e calcula os próximos 10 horários de execução. Também monta a expressão campo a campo para quem ainda está aprendendo e entrega a linha pronta para colar no `crontab`.
+**Interpretador e montador de agendamentos Linux**
 
 ## Demonstração
 
 ▶ [Acessar o Cron em Português](https://isabellyyvitoria.github.io/cron/)
 
-## Para quem serve
+## Contexto
 
-Para quem administra servidor, estuda Linux ou está começando em infraestrutura e quer conferir um agendamento antes de salvar — em vez de descobrir o erro quando o backup não rodou.
+A administração de servidores Linux frequentemente envolve tarefas automatizadas por meio do cron. Entretanto, interpretar expressões de agendamento pode ser difícil, especialmente quando existem intervalos, listas, passos e combinações entre dias e meses.
 
-## Como funciona
+## Objetivo
 
-1. Cole a expressão cron ou toque em um exemplo pronto.
-2. Leia a tradução em português e a tabela campo a campo.
-3. Confira os próximos 10 horários, a partir de agora ou de uma data escolhida.
-4. Copie a linha pronta para o `crontab`, já com o seu comando.
+Desenvolver uma ferramenta que facilite a interpretação e a criação de expressões cron, permitindo visualizar os horários de execução antes de utilizar o agendamento em um servidor.
+
+## Solução desenvolvida
+
+O Cron em Português interpreta expressões de cinco campos, apresenta o significado de cada parte em linguagem simples e calcula as próximas execuções.
 
 ## Funcionalidades
 
-- Tradução de expressões de 5 campos para português claro.
-- Listas (`1,15`), intervalos (`1-5`), passos (`*/10`), nomes (`MON`, `JAN`) e atalhos (`@daily`, `@weekly`, `@reboot`).
-- Próximas 10 execuções calculadas no fuso do aparelho, a partir de agora ou de uma data escolhida.
-- Avisos para as armadilhas clássicas: dia do mês e dia da semana funcionando como "ou", 29 de fevereiro e datas que não existem.
-- Montador campo a campo, com validação antes de traduzir.
-- Linha pronta para o `crontab -e`, com botão de copiar.
-- Tema claro e escuro, responsivo, tudo calculado no navegador.
+- Interpretação de expressões cron.
+- Tradução dos campos para português.
+- Identificação de listas, intervalos e passos.
+- Reconhecimento de nomes de meses e dias.
+- Suporte a atalhos de agendamento.
+- Cálculo das próximas dez execuções.
+- Escolha de data inicial.
+- Montador de expressões campo a campo.
+- Validação de expressões.
+- Geração de linha pronta para utilização no crontab.
 
-## Limites honestos
+## Decisões técnicas
 
-- Os horários são calculados no fuso do aparelho de quem usa. No servidor, o cron segue o fuso configurado nele — que muitas vezes é UTC.
-- A ferramenta traduz e calcula; ela não acessa servidor nenhum nem agenda nada por você.
-- Sintaxes especiais de alguns sistemas, como `L`, `W` e `#` do Quartz, não são aceitas — o foco é o cron clássico do Linux.
-
-## O que pratiquei
-
-- A sintaxe completa do cron e a regra do "ou" entre dia do mês e dia da semana.
-- Cálculo de próximas execuções varrendo o calendário, incluindo ano bissexto e datas impossíveis.
-- Validação com mensagens de erro em português que dizem o que corrigir.
-- Separação entre núcleo testável e interface, com arquivos próprios para estrutura, visual e comportamento.
+O processamento utiliza JavaScript e os recursos nativos de data e hora do navegador. A lógica de interpretação e cálculo considera particularidades do calendário, incluindo anos bissextos e a relação entre dia do mês e dia da semana.
 
 ## Tecnologias
 
-HTML, CSS e JavaScript, sem frameworks. Datas e horários com o objeto `Date` e formatação `Intl` do próprio navegador.
-
-## Estrutura
-
-| Arquivo | Papel |
-| --- | --- |
-| `index.html` | Estrutura da página |
-| `style.css` | Visual simples de ferramenta de trabalho |
-| `script.js` | Leitura da expressão, tradução, cálculo e interface |
-| `tests/cron.test.mjs` | Testes automatizados do núcleo |
-| `assets/previa.svg` | Faixa de apresentação do projeto |
-| `README.md` | Documentação do projeto |
+- HTML
+- CSS
+- JavaScript
+- Date API
+- Intl API
+- Node.js para testes automatizados
 
 ## Testes
 
-Os testes automatizados foram executados com sucesso: **25 verificações aprovadas**, cobrindo tradução de horários e dias, passos, nomes de mês e dia da semana, atalhos, próximas execuções, fim de semana, ano bissexto, data impossível, regra do "ou", avisos, montador e rejeição de expressões inválidas.
+25 verificações automatizadas aprovadas, incluindo interpretação de expressões, cálculo de execuções futuras, datas especiais e validação.
 
 ```bash
 node tests/cron.test.mjs
 ```
 
-## Minha participação
+## Limitações
 
-O projeto foi desenvolvido como parte de uma coleção independente de aplicações voltadas à prática de conhecimentos em tecnologia, conectando Redes de Computadores e infraestrutura a uma tarefa real de quem administra servidor: agendar sem errar o horário.
+A ferramenta interpreta e calcula agendamentos, mas não acessa servidores nem executa tarefas. Seu foco é a sintaxe tradicional do cron no Linux.
 
-Ele complementa os outros projetos do portfólio — configurar a infraestrutura, diagnosticar a conectividade, atender chamados, monitorar serviços, interpretar registros e, agora, agendar as tarefas que mantêm tudo funcionando.
+## Resultado
+
+Uma ferramenta de apoio à administração de sistemas, voltada à interpretação de agendamentos e à compreensão da automação de tarefas em ambientes Linux.
+
+## Repositório
+
+[https://github.com/isabellyyvitoria/cron](https://github.com/isabellyyvitoria/cron)
+
+## Estrutura
+
+```text
+cron/
+├── index.html
+├── style.css
+├── script.js
+├── assets/
+│   └── previa.svg
+└── tests/
+    └── cron.test.mjs
+```
 
 ## Desenvolvedora
 
-**Isabelly Santos**
-
-Técnica em Redes de Computadores e fundadora do TIABC Vagas, com interesse em infraestrutura, Segurança da Informação, Cloud Computing e Ciência de Dados.
+Isabelly Santos — técnica em Redes de Computadores e fundadora do TIABC Vagas.
 
 [LinkedIn](https://www.linkedin.com/in/isabellysvantos) · [GitHub](https://github.com/isabellyyvitoria)
-
----
-
-Projeto independente desenvolvido por Isabelly Santos.
